@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<title>Aqifa Aziz</title>
+<meta name="claude:search" content="Personal portfolio website of Aqifa Aziz, a computer science student working across data analytics, software and product design. Visitors browse projects with interactive demos and expandable case studies, experience, skills, achievements and contact details, and download a resume. Dark obsidian and silver glass look with ice blue accents, a 3D sculpture, and a separate light theme.">
+<meta name="description" content="Aqifa Aziz: computer science student at KIIT working across data analytics, software, product and UX.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+/* Theme, set before first paint: saved choice, then system preference, then dark */
+(()=>{let m=null;try{m=localStorage.getItem('aa-theme')}catch(e){}
+const r=document.documentElement;
+if(m!=='dark'&&m!=='light')m=r.dataset.theme||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');
+r.dataset.mode=m})()
+</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@1,400;1,500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Obsidian: black glass, silver type, light arriving from the upper right */
+html[data-mode=dark]{color-scheme:dark;--bg:#08090b;--bg2:#0d0f13;--ink:#e8ebf0;--soft:#a3abb7;--ice:#a9d6ee;--ice-ink:#071019;--line:rgba(205,220,240,.13);--line2:rgba(205,220,240,.28);--glass:rgba(22,25,31,.58);--card:linear-gradient(150deg,rgba(38,43,52,.62),rgba(15,17,21,.72) 55%);--edge:inset 0 1px 0 rgba(230,240,255,.11);--lift:0 24px 60px -28px rgba(0,0,0,.9);--spot:rgba(169,214,238,.13);--well:rgba(4,5,7,.5);--cell:rgba(190,205,225,.13);--btn:linear-gradient(180deg,#f3f5f8,#bfc6d0);--btn-ink:#0c0e12;--fire:#f08a6c;--glowA:rgba(120,178,214,.20);--glowB:rgba(160,175,200,.09);--grain:.07}
+/* Porcelain: frosted white on cool paper, ink type, deeper muted blue */
+html[data-mode=light]{color-scheme:light;--bg:#f3f4f5;--bg2:#eaecee;--ink:#1b1f25;--soft:#545c68;--ice:#2f6384;--ice-ink:#fff;--line:rgba(27,34,44,.12);--line2:rgba(27,34,44,.3);--glass:rgba(255,255,255,.7);--card:#fff;--edge:inset 0 1px 0 #fff;--lift:0 1px 2px rgba(28,40,56,.05),0 22px 48px -30px rgba(38,60,84,.35);--spot:rgba(88,146,180,.10);--well:#f1f4f6;--cell:rgba(38,60,84,.12);--btn:linear-gradient(180deg,#343a44,#1b1f25);--btn-ink:#fff;--fire:#c2512f;--glowA:rgba(150,196,222,.42);--glowB:rgba(255,255,255,.9);--grain:.045}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px;background:var(--bg)}
+body{margin:0;isolation:isolate;background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;line-height:1.08;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,56px)}h3{font-size:clamp(23px,2.3vw,30px)}h4{font-size:17px;letter-spacing:-.01em}
+p,ul,ol,dl,dd{margin:0;padding:0}li{list-style:none}a{color:inherit}
+.serif{font:italic 400 clamp(21px,2.1vw,27px)/1.35 "Playfair Display",Georgia,serif}
+.soft{color:var(--soft)}
+.wrap{width:min(1240px,100% - clamp(32px,8vw,112px));margin-inline:auto}
+section{padding-block:clamp(72px,9vw,132px);position:relative}
+.head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 48px;align-items:end;margin-bottom:clamp(32px,4vw,56px)}
+.glass{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--edge),var(--lift)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),var(--spot),transparent 70%)}
+@media(hover:hover){.glass:hover::before{opacity:1}}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--line2);background:var(--glass);color:var(--ink);font-weight:500;font-size:15.5px;text-decoration:none;white-space:nowrap;transition:border-color .25s,background-color .25s,box-shadow .25s,translate .35s cubic-bezier(.2,.9,.3,1.2)}
+.btn:hover{border-color:var(--ice);box-shadow:0 0 0 4px var(--spot)}
+.btn.main{background:var(--btn);color:var(--btn-ink);border-color:transparent}
+.btn svg,.icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.link{color:var(--ice);font-weight:500;text-underline-offset:4px;text-decoration-thickness:1px}
+.link:hover{text-decoration-thickness:2px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:transparent;font-size:14.5px;font-weight:500;transition:background-color .25s,color .25s,border-color .25s}
+.opts button:hover{border-color:var(--ice)}
+.opts button[aria-pressed=true]{background:var(--ice);border-color:var(--ice);color:var(--ice-ink)}
+:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+.skip{position:fixed;left:16px;top:-80px;z-index:60;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px}.skip:focus{top:16px}
+/* atmosphere */
+.air{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.air i{position:absolute;border-radius:50%}
+.air .a{width:90vmax;height:90vmax;right:-34vmax;top:-46vmax;background:radial-gradient(closest-side,var(--glowA),transparent);animation:drift 26s ease-in-out infinite alternate}
+.air .b{width:80vmax;height:80vmax;left:-40vmax;bottom:-44vmax;background:radial-gradient(closest-side,var(--glowB),transparent);animation:drift 34s ease-in-out infinite alternate-reverse}
+.air .c{width:640px;height:640px;left:-320px;top:-320px;background:radial-gradient(closest-side,var(--spot),transparent);opacity:0;transition:opacity .6s}
+.air::after{content:"";position:absolute;inset:0;opacity:var(--grain);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes drift{to{transform:translate3d(-6vmax,5vmax,0) scale(1.08)}}
+.rise{opacity:0;transform:translateY(26px)}.rise.in{opacity:1;transform:none;transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.rise{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="air" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c" id="cursor"></i></div>
+
+<style>
+.bar{position:sticky;top:12px;z-index:40;width:min(1240px,100% - 24px);margin:12px auto 0;border-radius:20px;background:var(--glass);border:1px solid var(--line);box-shadow:var(--edge),var(--lift);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4)}
+.row{display:flex;align-items:center;gap:8px;min-height:62px;padding:0 9px 0 20px}
+.brand{font:600 18px "Space Grotesk",sans-serif;letter-spacing:-.02em;text-decoration:none;margin-right:auto;min-height:44px;display:flex;align-items:center;white-space:nowrap}
+.menu{display:flex;align-items:center;gap:2px}
+.menu a:not(.btn){display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;color:var(--soft);text-decoration:none;font-size:15px;font-weight:500;transition:color .2s,background-color .2s}
+.menu a:not(.btn):hover{color:var(--ink);background:var(--spot)}
+.menu a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px 0 -0px var(--ice);border-radius:0}
+.menu .btn{min-height:44px;margin-left:8px}
+.icon{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;border:1px solid var(--line);background:transparent;transition:border-color .2s}
+.icon:hover{border-color:var(--ice)}
+.icon svg{width:20px;height:20px}
+html[data-mode=dark] .moon,html[data-mode=light] .sun{display:none}
+#burger{display:none}#burger svg path{transition:transform .3s;transform-origin:12px 12px}
+#burger[aria-expanded=true] path:first-child{transform:translateY(4px) rotate(45deg)}#burger[aria-expanded=true] path:last-child{transform:translateY(-4px) rotate(-45deg)}
+@media(max-width:920px){#burger{display:grid}.menu{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;align-items:stretch;padding:10px 12px 14px;border:1px solid var(--line2);border-radius:20px;background:var(--bg2);box-shadow:var(--lift)}.menu.open{display:flex}.menu a:not(.btn){min-height:50px;font-size:17px}.menu .btn{margin:8px 0 0;min-height:50px}.menu a[aria-current]{box-shadow:none;background:var(--spot);border-radius:12px}}
+</style>
+<header class="bar">
+  <div class="row">
+    <a class="brand" href="#top">Aqifa Aziz</a>
+    <nav class="menu deskmenu" id="menu" aria-label="Main">
+      <a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#achievements">Achievements</a><a href="#contact">Contact</a>
+      <a class="btn" data-resume href="Aqifa_Aziz_Resume.pdf" download>Resume</a>
+    </nav>
+    <button class="icon" id="theme" type="button" aria-label="Switch to light theme">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4 8.3 8.3 0 1 0 20 14.2z"/></svg>
+    </button>
+    <button class="icon" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16"/><path d="M4 16h16"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+<style>
+#top{padding:clamp(36px,4.4vw,60px) 0 0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);grid-template-areas:"text art" "text pick";column-gap:32px;align-items:center}
+.words{grid-area:text;position:relative;z-index:2}
+h1{font-size:clamp(60px,9.4vw,136px);line-height:.95;letter-spacing:-.055em;margin-right:-22%}
+html[data-mode=dark] h1{background:linear-gradient(105deg,#fff 5%,#b7bfca 45%,#eef2f7 62%,#8d97a5);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+.words .serif{margin:clamp(24px,3vw,38px) 0 14px;max-width:24ch;font-size:clamp(23px,2.5vw,32px)}
+.words .soft{max-width:46ch;font-size:17px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.out{display:flex;gap:24px;margin-top:10px}.out a{display:inline-flex;align-items:center;min-height:44px}
+.art{grid-area:art;position:relative;height:clamp(340px,min(39vw,51svh),540px)}
+.art canvas,.art svg{position:absolute;inset:0;width:100%;height:100%}
+.art canvas{opacity:0;transition:opacity .8s}.art.on canvas{opacity:1}.art.on svg{opacity:0}.art svg{transition:opacity .6s}
+.pick{grid-area:pick;padding:16px;z-index:2;display:grid;gap:14px;justify-self:center;width:min(500px,100%)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--well);border-radius:14px;padding:4px}
+.seg button{min-height:44px;border:0;border-radius:11px;background:transparent;font-weight:500;font-size:15px;color:var(--soft);transition:background-color .3s,color .3s}
+.seg button:hover{color:var(--ink)}.seg button[aria-pressed=true]{background:var(--ice);color:var(--ice-ink)}
+.pick p{padding:0 6px 4px;font-size:15px;min-height:5.2em}
+.facts{display:grid;grid-template-columns:1.25fr .7fr 1.25fr 1.25fr;margin-top:clamp(36px,4vw,56px);border-block:1px solid var(--line)}
+.facts div{padding:22px 24px 22px 0}.facts div+div{padding-left:24px;border-left:1px solid var(--line)}
+.facts dt{color:var(--soft);font-size:14px;margin-bottom:4px}.facts dd{font:500 18px/1.3 "Space Grotesk",sans-serif;letter-spacing:-.01em}
+@media(max-width:920px){.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"text" "art" "pick"}h1{margin-right:0;font-size:clamp(58px,17vw,128px)}.art{height:clamp(300px,58vw,440px);margin-top:4px}.pick{width:100%}.pick p{min-height:4em}.facts{grid-template-columns:1fr 1fr}.facts div{padding:18px 16px 18px 0}.facts div:nth-child(odd){padding-left:0;border-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:480px){.cta .btn{flex:1 1 auto}.facts dd{font-size:16px}.pick p{min-height:6.4em}}
+</style>
+<section id="top">
+  <div class="wrap">
+    <div class="hero">
+      <div class="words">
+        <h1>Aqifa<br>Aziz</h1>
+        <p class="serif">I work where data, software and product design meet.</p>
+        <p class="soft">Computer science student at KIIT, Bhubaneswar. I turn scattered records into dashboards people can read, and ideas into interfaces people can use.</p>
+        <div class="cta">
+          <a class="btn main magnet" href="#projects">View Projects</a>
+          <a class="btn magnet" data-resume href="Aqifa_Aziz_Resume.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 11 12 15.500l4.500-4.500M5 20h14"/></svg>Download Resume</a>
+          <a class="btn magnet" href="#contact">Contact Me</a>
+        </div>
+        <p class="out"><a class="link" href="https://www.linkedin.com/in/aqifa-aziz-551660321" target="_blank" rel="noopener">LinkedIn</a><a class="link" href="https://github.com/Aqifa10" target="_blank" rel="noopener">GitHub</a></p>
+        <p class="soft note" role="status" style="font-size:14.500px;margin-top:12px"></p>
+      </div>
+      <div class="art" id="art" role="img" aria-label="Abstract sculpture of 48 glass slabs that rearranges into a bar chart, a route map or a swatch fan"><svg viewBox="-200 -170 400 340" id="still" aria-hidden="true"></svg></div>
+      <div class="pick glass">
+        <div class="seg" id="seg" role="group" aria-label="Reshape the sculpture by discipline">
+          <button type="button" aria-pressed="true" data-f="0">Data</button><button type="button" aria-pressed="false" data-f="1">Engineering</button><button type="button" aria-pressed="false" data-f="2">Design</button>
+        </div>
+        <p id="proof" aria-live="polite"><span>Analysed 1,800+ ad records across 3 platforms, 7 countries and 5 industries, then built the Power BI dashboard.</span> <a class="link" href="#p-campaign">See the campaign analysis</a></p>
+      </div>
+    </div>
+    <dl class="facts">
+      <div><dt>Studying</dt><dd>B.Tech Computer Science, KIIT, <span style="white-space:nowrap">2024–2028</span></dd></div>
+      <div><dt>CGPA</dt><dd>9.38</dd></div>
+      <div><dt>Current role</dt><dd>Lead Graphic Designer and Content Writer, IoT Lab</dd></div>
+      <div><dt>Latest internship</dt><dd>Product Manager Intern, Clariant Steel</dd></div>
+    </dl>
+  </div>
+</section>
+
+<style>
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);padding:clamp(18px,2.6vw,34px);gap:0 clamp(24px,4vw,56px);margin-bottom:24px;transition:border-color .3s}
+.proj:hover{border-color:var(--line2)}
+.info{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding-block:8px}
+.info{justify-content:center}.info .btn{margin-top:10px}.info .btn svg{transition:transform .35s}.btn[aria-expanded=true] svg{transform:rotate(180deg)}
+.tools{font-size:14.5px;color:var(--ice);font-weight:500}
+.demo{background:var(--well);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px;min-height:370px}
+.demo .stage{flex:1;display:grid;place-items:center}
+.demo .say{font-size:14.500px;color:var(--soft);min-height:3.2em}
+.study{grid-column:1/-1;display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.3,.8,.2,1)}
+.study>div{overflow:hidden;visibility:hidden;transition:visibility .5s}
+.study.open{grid-template-rows:1fr}.study.open>div{visibility:visible}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,56px);margin-top:28px;padding-top:28px;border-top:1px solid var(--line)}
+.cols h4{margin-bottom:10px}.cols p,.cols li{color:var(--soft);font-size:15.5px}
+.cols li{padding-left:18px;position:relative}.cols li+li{margin-top:8px}.cols li::before{content:"";position:absolute;left:0;top:.68em;width:7px;height:1.500px;background:var(--ice)}
+@media(max-width:860px){.proj{grid-template-columns:minmax(0,1fr);gap:22px}.demo{order:2;min-height:0;padding:14px}.study{order:3}.cols{grid-template-columns:minmax(0,1fr);margin-top:0}.study{margin-top:-22px}.study.open{margin-top:0}}
+/* demo: campaign lattice */
+.lat{perspective:900px;width:100%;height:230px;display:grid;place-items:center}
+.lat>div{position:relative;width:210px;height:150px;transform-style:preserve-3d;transform:rotateX(calc(58deg + var(--rx,0deg))) rotateZ(calc(-38deg + var(--ry,0deg)));transition:transform .5s ease-out}
+.lat .pl{position:absolute;inset:0;display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.lat i{border-radius:4px;background:var(--cell);border:1px solid var(--line);transition:background-color .35s}
+.lat i.on{background:var(--ice)}
+/* demo: trust by vendor and check */
+.trust{width:100%;display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:8px;align-items:center;font-size:14px;color:var(--soft)}
+.trust span{text-align:center}.trust .v{text-align:left;padding-right:6px}
+.trust button{min-height:56px;padding:8px 6px;border-radius:11px;border:1px solid var(--line2);background:var(--cell);font-size:13.5px;font-weight:500;color:var(--ink);transition:border-color .25s}
+.trust button:hover{border-color:var(--ice)}
+.trust i{display:block;height:5px;border-radius:3px;margin:7px 6px 0;background:linear-gradient(var(--ice),var(--ice)) 0/calc(var(--t)*1%) 100% no-repeat,var(--line2);transition:background-size .5s}
+.trust button[aria-pressed=true]{border-color:var(--fire)}.trust button[aria-pressed=true] i{background-size:0 100%}
+/* demo: rfm */
+.rfm{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 10px;width:min(330px,100%);font-size:13.500px;color:var(--soft)}
+.rfm .y{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center}.rfm .x{grid-column:2;text-align:center}
+.rfm .g{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.rfm .g i{aspect-ratio:1.55;border-radius:7px;background:var(--cell);transition:background-color .35s,transform .35s}
+.rfm .g i.on{background:var(--ice);transform:scale(1.04)}
+/* demo: udp */
+.udp{width:100%;display:block;overflow:visible}.udp text{fill:var(--soft);font:500 13px Inter,sans-serif}.udp .n{text-anchor:middle}@media(max-width:480px){.udp text{font-size:18px}}
+.udp rect{transition:fill .25s,stroke .25s}
+.udp g[role=button]{cursor:pointer}.udp g[role=button]:focus-visible{outline:none}.udp g[role=button]:focus-visible .s{stroke:var(--ink);stroke-width:2.5}
+/* demo: route */
+.map{position:relative;width:min(440px,100%);display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.map button{aspect-ratio:1;border:0;padding:0;border-radius:6px;background:var(--cell);transition:background-color .25s}
+.map button:hover{box-shadow:inset 0 0 0 1.500px var(--ice)}
+.map button.wall{background:var(--line2);cursor:default;box-shadow:none}.map button.heat{background:color-mix(in srgb,var(--fire) 26%,var(--cell))}.map button.fire{background:var(--fire)}
+.map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+/* demo: call */
+.call{width:100%;display:grid;gap:14px}.wave{display:flex;align-items:center;gap:4px;height:64px;justify-content:center}
+.wave i{width:4px;border-radius:4px;background:var(--ice);height:calc(var(--h)*1px)}.wave.go i{animation:talk .7s ease-in-out infinite alternate;animation-delay:calc(var(--d)*-1s)}
+@keyframes talk{from{transform:scaleY(.25)}to{transform:scaleY(1.1)}}
+.talk{display:grid;gap:8px;min-height:176px;align-content:start}.talk li{max-width:82%;padding:10px 14px;border-radius:14px 14px 14px 4px;font-size:14.500px;line-height:1.45;border:1px solid var(--line);background:var(--glass)}
+.talk li.me{justify-self:end;border-radius:14px 14px 4px 14px;background:var(--ice);color:var(--ice-ink);border-color:transparent}
+</style>
+<section id="projects">
+  <div class="wrap">
+    <div class="head"><h2>Projects</h2><p class="soft">Each one has a small working illustration of the idea behind it. The demos were made for this page and use sample inputs, not project data.</p></div>
+
+    <article class="proj glass" id="p-second">
+      <div class="info"><h3>SecondLook: AI Invoice Verification</h3>
+        <p class="soft">A product concept that helps small finance and operations teams catch invoice errors before they pay.</p><p class="tools">Product concept, AI trust design</p>
+        <button class="btn study-btn" type="button" aria-expanded="false" aria-controls="s0"><span>Read case study</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+      <div class="demo"><div class="stage"><div class="trust" id="trust" role="group" aria-label="Sample trust by vendor and check"></div></div><p class="say" id="trust-say" aria-live="polite"></p><div class="opts"><button type="button" id="trust-reset">Reset checks</button></div></div>
+      <div class="study" id="s0"><div><div class="cols">
+        <div><h4>Problem</h4><p>SMB finance and operations teams need to spot errors and discrepancies in vendor invoices before approving payment.</p></div>
+        <div><h4>Approach</h4><ul><li>Tracked reliability separately for each vendor and each verification check</li><li>Routed failed checks to manual review</li></ul></div>
+        <div><h4>Outcome</h4><p>A concept with a granular trust approach that supports informed payment decisions.</p></div></div></div></div>
+    </article>
+
+    <article class="proj glass" id="p-campaign">
+      <div class="info"><h3>Social Media Campaign Performance and ROI Analysis</h3>
+        <p class="soft">Comparing 1,800+ global advertising records to show where campaigns earn back their budget.</p><p class="tools">Python, SQL, Power BI</p>
+        <button class="btn study-btn" type="button" aria-expanded="false" aria-controls="s1"><span>Read case study</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+      <div class="demo"><div class="stage"><div class="lat" id="lat"><div></div></div></div><p class="say" id="lat-say" aria-live="polite"></p><div class="opts" id="lat-opts" role="group" aria-label="Slice campaign data by"><button type="button">Platform</button><button type="button">Country</button><button type="button">Industry</button></div></div>
+      <div class="study" id="s1"><div><div class="cols">
+        <div><h4>Problem</h4><p>Campaign results were spread over 3 platforms, 7 countries and 5 industries, which makes it hard to say which spend performed.</p></div>
+        <div><h4>Approach</h4><ul><li>Evaluated campaigns with KPIs, ROI and ROAS</li><li>Used trend analysis to follow performance</li><li>Worked in Python and SQL, then reported in Power BI</li></ul></div>
+        <div><h4>Outcome</h4><p>An interactive Power BI dashboard that compares campaign outcomes and surfaces insights for budget allocation.</p></div></div></div></div>
+    </article>
+
+    <article class="proj glass" id="p-route">
+      <div class="info"><h3>Emergency Evacuation Planner</h3>
+        <p class="soft">An AI-powered simulation that finds safer ways out as a fire spreads. In progress.</p><p class="tools">Bayesian estimation, A* search, multi-agent coordination</p>
+        <button class="btn study-btn" type="button" aria-expanded="false" aria-controls="s2"><span>Read case study</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+      <div class="demo"><div class="stage"><div class="map" id="map" role="group" aria-label="Floor plan. Select a square to start or put out a fire. Arrow keys move between squares."></div></div><p class="say" id="map-say" aria-live="polite"></p><div class="opts"><button type="button" id="map-reset">Reset floor plan</button></div></div>
+      <div class="study" id="s2"><div><div class="cols">
+        <div><h4>Problem</h4><p>The shortest exit is not always the safest one, and the hazard has to be estimated from sensor readings.</p></div>
+        <div><h4>Approach</h4><ul><li>Bayesian hazard estimation from simulated sensor readings</li><li>A* route search to identify safer evacuation paths</li></ul></div>
+        <div><h4>Now building</h4><p>Multi-agent coordination, and a dashboard that communicates fire spread and evacuation routes for clearer emergency decisions.</p></div></div></div></div>
+    </article>
+
+    <article class="proj glass" id="p-udp">
+      <div class="info"><h3>Reliable File Transfer over UDP</h3>
+        <p class="soft">Ordered, complete file delivery on top of a protocol that promises neither.</p><p class="tools">Python</p>
+        <button class="btn study-btn" type="button" aria-expanded="false" aria-controls="s3"><span>Read case study</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+      <div class="demo"><div class="stage"><svg class="udp" id="udp" viewBox="0 0 440 210" role="group" aria-label="Selective Repeat simulation"></svg></div><p class="say" id="udp-say" aria-live="polite"></p><div class="opts"><button type="button" id="udp-go">Send file</button></div></div>
+      <div class="study" id="s3"><div><div class="cols">
+        <div><h4>Problem</h4><p>UDP can lose packets or deliver them out of order, and it does not tell the sender.</p></div>
+        <div><h4>Approach</h4><ul><li>Selective Repeat ARQ with sliding windows and sequence numbers</li><li>Acknowledgements and a timer for every packet</li><li>Receiver buffering for packets that arrive early</li></ul></div>
+        <div><h4>Outcome</h4><p>Reliable, in-order file delivery, with timeout-based retransmission recovering lost packets.</p></div></div></div></div>
+    </article>
+
+    <article class="proj glass" id="p-retail">
+      <div class="info"><h3>Retail Sales Data Analysis and Reporting</h3>
+        <p class="soft">Finding customer groups, purchasing patterns and sales trends in retail data.</p><p class="tools">Python, SQL, Excel</p>
+        <button class="btn study-btn" type="button" aria-expanded="false" aria-controls="s4"><span>Read case study</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+      <div class="demo"><div class="stage"><div class="rfm"><span class="y">Buys more often</span><div class="g" id="rfm"></div><span class="x">Bought more recently</span></div></div><p class="say" id="rfm-say" aria-live="polite"></p><div class="opts" id="rfm-opts" role="group" aria-label="Customer segment"></div></div>
+      <div class="study" id="s4"><div><div class="cols">
+        <div><h4>Problem</h4><p>Raw sales records do not show who the customers are, how they buy or how sales move over time.</p></div>
+        <div><h4>Approach</h4><ul><li>Cleaned the data in preparation for analysis</li><li>Grouped customers with RFM segmentation</li><li>Used cohort and time-series analysis for patterns and trends</li></ul></div>
+        <div><h4>Outcome</h4><p>An automated dashboard that presents customer and sales insights in a format suited to business review.</p></div></div></div></div>
+    </article>
+
+    <article class="proj glass" id="p-dental">
+      <div class="info"><h3>AI-Powered Dental Call Assistant</h3>
+        <p class="soft">A voice assistant that answers routine clinic calls and schedules appointments.</p><p class="tools">Vapi AI</p>
+        <button class="btn study-btn" type="button" aria-expanded="false" aria-controls="s5"><span>Read case study</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+      <div class="demo"><div class="stage"><div class="call"><div class="wave" id="wave" aria-hidden="true"></div><ol class="talk" id="talk" aria-live="polite"></ol></div></div><div class="opts" id="call-opts" role="group" aria-label="Sample call"><button type="button">Ask a question</button><button type="button">Book a visit</button></div></div>
+      <div class="study" id="s5"><div><div class="cols">
+        <div><h4>Problem</h4><p>Clinics field the same routine enquiries and scheduling requests by phone.</p></div>
+        <div><h4>Approach</h4><ul><li>Built the voice assistant on Vapi AI</li><li>Designed one automated flow for common enquiries and appointments</li></ul></div>
+        <div><h4>Outcome</h4><p>Patients can get common information and arrange a visit through an automated conversation.</p></div></div></div></div>
+    </article>
+    <p><a class="link" href="https://github.com/Aqifa10" target="_blank" rel="noopener">More on GitHub</a></p>
+  </div>
+</section>
+
+<style>
+#experience{background:var(--bg2);border-block:1px solid var(--line)}
+.job{display:grid;grid-template-columns:230px minmax(0,1fr) minmax(0,1.35fr);gap:12px clamp(24px,4vw,56px);padding:30px 0;border-top:1px solid var(--line)}
+.job:last-child{border-bottom:1px solid var(--line)}
+.job time{font-weight:500}.job h3{font-size:22px;line-height:1.2}.job h3+p{color:var(--soft);margin-top:6px}
+.job li{color:var(--soft)}.job li+li{margin-top:8px}.job b{color:var(--ink);font-weight:600}
+.span{display:flex;gap:2px;margin-top:14px;height:18px;align-items:end}.span i{flex:1;height:6px;border-radius:2px;background:var(--cell)}
+.span i.on{background:var(--ice);height:18px;transform-origin:bottom}
+.rise .span i.on{transform:scaleY(.33)}.rise.in .span i.on{transform:none;transition:transform .6s cubic-bezier(.2,.8,.2,1) calc(.2s + var(--k)*.035s)}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:5px}
+@media(max-width:920px){.job{grid-template-columns:200px minmax(0,1fr)}.job ul{grid-column:2}}
+@media(max-width:600px){.job{grid-template-columns:minmax(0,1fr);gap:14px}.job ul{grid-column:1}}
+</style>
+<section id="experience">
+  <div class="wrap">
+    <div class="head"><h2>Experience</h2><p class="soft">Product, analytics, design and communication roles since November 2024. The bars show when each one ran, and where they overlap.</p></div>
+    <article class="job" data-a="19" data-b="25"><div><time>Jun 2026 – Dec 2026</time></div><div><h3>Product Manager Intern</h3><p>Clariant Steel</p></div>
+      <ul><li>Earned a <b>“highly satisfactory” rating</b> in the final evaluation of a six-month internship.</li><li>Researched stainless steel market trends, industry requirements and competitors with AI assistance.</li><li>Used ChatGPT and Claude to learn stainless steel products, grades, applications and terminology.</li></ul></article>
+    <article class="job" data-a="17" data-b="20"><div><time>Apr 2026 – Jul 2026</time></div><div><h3>Data Analytics Intern</h3><p>Internship Studio</p></div>
+      <ul><li>Built a sales dashboard that brought disconnected data points into <b>one visual reporting view</b>.</li><li>Structured key indicators and trend views so results are easier to monitor and compare in performance reviews.</li></ul></article>
+    <article class="job" data-a="12" data-b="25"><div><time>Nov 2025 – Present</time></div><div><h3>Lead Graphic Designer and Content Writer</h3><p>IoT Lab, KIIT, and K-1000</p></div>
+      <ul><li>Led the creation of <b>20+ social media creatives</b> and visual assets from technical updates and event information.</li><li>Supported K-1000 promotion and outreach for events with <b>1,000+ attendees</b>.</li></ul></article>
+    <article class="job" data-a="15" data-b="15"><div><time>Feb 2026</time></div><div><h3>Social Media Marketing Intern</h3><p>InAmigos Foundation, remote</p></div>
+      <ul><li>Aligned campaign messaging with audience groups and the foundation’s outreach goals.</li><li>Reviewed reach and engagement to inform later outreach.</li></ul></article>
+    <article class="job" data-a="15" data-b="15"><div><time>Feb 2026</time></div><div><h3>Campus Ambassador</h3><p>SmartED Innovations</p></div>
+      <ul><li>Promoted digital initiatives on campus, turning programme information into clear awareness messaging.</li></ul></article>
+    <article class="job" data-a="0" data-b="13"><div><time>Nov 2024 – Dec 2025</time></div><div><h3>Social Media Manager</h3><p>FED KIIT</p></div>
+      <ul><li>Planned content calendars across 3+ platforms; campaign creatives were associated with a reported <b>20–25% increase in average engagement</b>.</li><li>Worked with <b>35+ students</b> in design and events teams on campaign assets and event support.</li></ul></article>
+  </div>
+</section>
+
+<style>
+.board{padding:clamp(18px,2.6vw,34px)}
+.board .opts{padding-bottom:26px;margin-bottom:6px;border-bottom:1px solid var(--line);align-items:center}.board .opts span{color:var(--soft);margin-right:8px;font-size:15px}
+.kind{display:grid;grid-template-columns:210px minmax(0,1fr);gap:12px 24px;padding:20px 0;border-bottom:1px solid var(--line)}.kind:last-child{border:0;padding-bottom:0}
+.kind h3{font-size:19px;padding-top:7px}.kind ul{display:flex;flex-wrap:wrap;gap:8px}
+.kind li{position:relative;overflow:hidden;padding:8px 14px;border-radius:9px;background:var(--well);border:1px solid var(--line);font-size:15px;transition:opacity .35s,background-color .35s,color .35s,transform .35s}
+.lit li{opacity:.5}.lit li.on{opacity:1;background:var(--ice);color:var(--ice-ink);border-color:transparent;transform:translateY(-2px)}
+.lit li.on::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.6) 50%,transparent 65%);transform:translateX(-110%);animation:sheen .9s ease-out calc(var(--k)*.07s) 1 both}
+@keyframes sheen{to{transform:translateX(110%)}}
+@media(max-width:700px){.kind{grid-template-columns:minmax(0,1fr)}.board .opts span{width:100%}}
+</style>
+<section id="skills">
+  <div class="wrap">
+    <div class="head"><h2>Skills</h2><p class="soft">Pick a project to see which of these it used.</p></div>
+    <div class="board glass" id="board">
+      <div class="opts" id="skill-opts" role="group" aria-label="Highlight skills by project"><span>Used in</span><button type="button" aria-pressed="false" data-p="c">Campaign ROI</button><button type="button" aria-pressed="false" data-p="r">Retail sales</button><button type="button" aria-pressed="false" data-p="u">UDP transfer</button></div>
+      <div class="kind"><h3>Programming</h3><ul><li data-u="cru">Python</li><li>Pandas</li><li>NumPy</li><li data-u="cr">SQL</li><li>Java</li><li>C</li></ul></div>
+      <div class="kind"><h3>Data analytics</h3><ul><li data-u="r">Data cleaning</li><li>EDA</li><li data-u="c">KPI analysis</li><li data-u="r">RFM</li><li data-u="r">Cohort and time-series analysis</li><li data-u="c">ROI and ROAS</li></ul></div>
+      <div class="kind"><h3>BI and visualization</h3><ul><li data-u="c">Power BI</li><li>Tableau</li><li data-u="r">Excel</li><li>Google Sheets</li><li>Matplotlib</li><li>Seaborn</li></ul></div>
+      <div class="kind"><h3>Design</h3><ul><li>Figma</li><li>Canva</li><li>User research</li><li>Usability testing</li></ul></div>
+      <div class="kind"><h3>Tools</h3><ul><li>Git</li><li>Notion</li><li>Claude</li><li>Julius AI</li><li>Google Stitch</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.wins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.win{padding:clamp(22px,3vw,38px);display:flex;flex-direction:column;gap:14px;min-height:250px}.win .serif{color:var(--ice);margin-top:auto}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,6vw,88px);margin-top:clamp(48px,6vw,80px)}
+.two h3{margin-bottom:18px}.two li{display:flex;justify-content:space-between;gap:20px;align-items:baseline;padding:17px 0;border-top:1px solid var(--line)}
+.two strong{font-weight:500;display:block}.two span{color:var(--soft);font-size:15px}.two .fig{flex:none;font:500 22px "Space Grotesk",sans-serif;color:var(--ink);white-space:nowrap}
+@media(max-width:760px){.wins,.two{grid-template-columns:minmax(0,1fr)}.win{min-height:0}}
+</style>
+<section id="achievements" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2>Achievements</h2></div>
+    <div class="wins">
+      <article class="win glass"><h3>OpenAI Buildathon 2026</h3><p class="soft">Led UX and app design, and contributed to AI application planning and the presentation.</p><p class="serif">State-level selection</p></article>
+      <article class="win glass"><h3>Smart India Hackathon 2025</h3><p class="soft">Researched YOLOv8 and its object-detection workflow.</p><p class="serif">Institutional-level semifinalist</p></article>
+    </div>
+    <div class="two">
+      <div><h3>Certifications</h3><ul>
+        <li><div><strong>Google UX Design</strong><span>8-course program, Coursera</span></div></li>
+        <li><div><strong>McKinsey Forward</strong><span>McKinsey &amp; Company</span></div></li>
+        <li><div><strong>Deloitte Data Analytics Job Simulation</strong><span>Forage, virtual business case</span></div></li>
+        <li><div><strong>Data Analytics Internship Training</strong><span>iStudio</span></div></li></ul></div>
+      <div><h3>Education</h3><ul>
+        <li><div><strong>B.Tech, Computer Science Engineering</strong><span>Kalinga Institute of Industrial Technology, 2024–2028 (expected)</span></div><b class="fig">9.38 CGPA</b></li>
+        <li><div><strong>Higher Secondary (Class XII)</strong><span>Doon International School, 2024</span></div><b class="fig">89%</b></li>
+        <li><div><strong>Secondary Education (Class X)</strong><span>Narayana Institute, 2022</span></div><b class="fig">95.4%</b></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#contact{border-top:1px solid var(--line);background:radial-gradient(90% 120% at 85% 110%,var(--glowA),transparent 70%),var(--bg2);padding-bottom:36px}
+.mail{display:inline-block;font:500 clamp(22px,5.4vw,68px)/1.1 "Space Grotesk",sans-serif;letter-spacing:-.04em;text-decoration-thickness:1px;text-underline-offset:.16em;text-decoration-color:var(--line2);margin:clamp(24px,4vw,44px) 0 10px;transition:text-decoration-color .3s}.mail:hover{text-decoration-color:var(--ice)}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:clamp(64px,8vw,110px);padding-top:22px;border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+footer a{display:inline-flex;min-height:44px;align-items:center;margin-top:-10px}
+</style>
+<section id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p class="serif" style="margin-top:18px">Have a role, a project or a dataset in mind? Write to me.</p>
+    <a class="mail" href="mailto:azizaqifa2006@gmail.com">azizaqifa2006@gmail.com</a>
+    <div class="cta">
+      <button class="btn main magnet" id="copy" type="button">Copy email address</button>
+      <a class="btn magnet" data-resume href="Aqifa_Aziz_Resume.pdf" download>Download Resume</a>
+      <a class="btn magnet" href="https://www.linkedin.com/in/aqifa-aziz-551660321" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn magnet" href="https://github.com/Aqifa10" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <p class="soft note" role="status" style="font-size:14.500px;margin-top:12px"></p>
+    <footer><span>Aqifa Aziz, Bhubaneswar, India</span><a class="link" href="#top">Back to top</a></footer>
+  </div>
+</section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
+const calm=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(hover:hover) and (pointer:fine)');
+let sculpt=null;
+
+/* ---------- theme ---------- */
+const label=()=>$('#theme').setAttribute('aria-label',`Switch to ${root.dataset.mode==='dark'?'light':'dark'} theme`);
+const setMode=m=>{root.dataset.mode=m;label();sculpt?.theme()};
+label();
+const saved=()=>{try{return localStorage.getItem('aa-theme')}catch(e){return null}};
+$('#theme').onclick=()=>{
+  const m=root.dataset.mode==='dark'?'light':'dark';
+  try{localStorage.setItem('aa-theme',m)}catch(e){}
+  if(!document.startViewTransition||calm.matches)return setMode(m);
+  const r=$('#theme').getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2,d=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+  document.startViewTransition(()=>setMode(m)).ready.then(()=>root.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${d}px at ${x}px ${y}px)`]},{duration:650,easing:'cubic-bezier(.4,0,.2,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});
+};
+const follow=()=>{if(!saved())setMode(root.dataset.theme||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'))};
+matchMedia('(prefers-color-scheme: light)').addEventListener('change',follow);
+const themeWatch=new MutationObserver(follow);themeWatch.observe(root,{attributes:true,attributeFilter:['data-theme']});
+
+/* ---------- navigation ---------- */
+const burger=$('#burger'),menu=$('#menu'),bar=$('.bar'),narrow=matchMedia('(max-width:920px)');
+const place=()=>{narrow.matches?bar.append(menu):$('.row').insertBefore(menu,$('#theme'));shut()};
+const shut=()=>{menu.classList.remove('open');burger.setAttribute('aria-expanded','false')};
+narrow.addEventListener('change',place);place();
+burger.onclick=()=>burger.setAttribute('aria-expanded',menu.classList.toggle('open'));
+menu.addEventListener('click',e=>{if(e.target.closest('a'))shut()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){shut();burger.focus()}});
+document.addEventListener('click',e=>{if(!bar.contains(e.target))shut()});
+const links=$$('#menu a[href^="#"]'),spots=[$('#top'),...links.map(a=>$(a.getAttribute('href')))];
+const mark=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.getAttribute('href')==='#'+e.target.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}),{rootMargin:'-40% 0px -55% 0px'});
+spots.forEach(s=>mark.observe(s));
+
+/* ---------- resume and email ---------- */
+let saver=null;window.claude?.use?.('downloads').then(d=>saver=d).catch(()=>{});
+const tell=(el,t)=>{const n=el.closest('section')?.querySelector('.note')||$('#top .note');n.textContent=t};
+$$('[data-resume]').forEach(a=>a.addEventListener('click',async e=>{
+  if(!saver)return;
+  e.preventDefault();
+  try{const r=await fetch(a.getAttribute('href'));if(!r.ok)throw 0;await saver.save({filename:'Aqifa_Aziz_Resume.pdf',data:await r.blob()});tell(a,'Resume saved.')}
+  catch(err){tell(a,'The resume was not saved. Select Download Resume to try again.')}
+}));
+$('#copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('azizaqifa2006@gmail.com');b.textContent='Email address copied';setTimeout(()=>b.textContent='Copy email address',2200)}catch(x){tell(b,'Copying is blocked here. Select the address above and copy it.')}};
+
+/* ---------- case studies ---------- */
+$$('.study-btn').forEach(b=>b.onclick=()=>{const s=document.getElementById(b.getAttribute('aria-controls')),o=s.classList.toggle('open');b.setAttribute('aria-expanded',o);b.firstElementChild.textContent=o?'Close case study':'Read case study'});
+
+/* ---------- motion: reveal, spotlight, magnets, parallax ---------- */
+$$('.job').forEach(j=>{const a=+j.dataset.a,b=+j.dataset.b;j.firstElementChild.insertAdjacentHTML('beforeend',`<div class="span" aria-hidden="true">${Array.from({length:26},(_,i)=>`<i style="--k:${Math.max(0,i-a)}"${i>=a&&i<=b?' class="on"':''}></i>`).join('')}</div><div class="ends" aria-hidden="true"><span>Nov 2024</span><span>Dec 2026</span></div>`)});
+if(!calm.matches){
+  const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
+  $$('.head,.proj,.job,.board,.win,.two>div,.mail').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('rise');seen.observe(el)}});
+  let q=0;addEventListener('scroll',()=>{q||=requestAnimationFrame(()=>{q=0;const y=scrollY;if(y<1200)$('#art').style.transform=`translate3d(0,${y*.09}px,0)`})},{passive:true});
+}
+if(fine.matches&&!calm.matches){
+  const c=$('#cursor');
+  addEventListener('pointermove',e=>{c.style.opacity=1;c.style.transform=`translate3d(${e.clientX}px,${e.clientY}px,0)`;
+    const g=e.target.closest?.('.glass');if(g){const r=g.getBoundingClientRect();g.style.setProperty('--mx',e.clientX-r.x+'px');g.style.setProperty('--my',e.clientY-r.y+'px')}},{passive:true});
+  $$('.magnet').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect(),t=(b.style.translate||'0px 0px').split(' ').map(parseFloat);b.style.translate=`${(e.clientX-r.x-r.width/2+(t[0]||0))*.18}px ${(e.clientY-r.y-r.height/2+(t[1]||0))*.28}px`});b.addEventListener('pointerleave',()=>b.style.translate='')});
+}
+
+/* ---------- demo: trust by vendor and check ---------- */
+{
+  const vs=['Vendor A','Vendor B','Vendor C'],cs=['Price','Quantity','Tax'],lv=[92,84,96,70,88,58,95,76,90],box=$('#trust'),say=$('#trust-say');let bad;
+  box.innerHTML='<span></span>'+cs.map(c=>`<span>${c}</span>`).join('')+vs.map((v,y)=>`<span class="v">${v}</span>`+cs.map((c,x)=>`<button type="button" style="--t:${lv[y*3+x]}"><b></b><i></i></button>`).join('')).join('');
+  const bs=[...box.querySelectorAll('button')];
+  const draw=t=>{bs.forEach((b,i)=>{const f=bad.has(i);b.setAttribute('aria-pressed',f);b.firstChild.textContent=f?'Review':'Passed';b.setAttribute('aria-label',`${vs[i/3|0]}, ${cs[i%3].toLowerCase()} check: ${f?'failed, in manual review':'passed'}`)});say.textContent=t};
+  bs.forEach((b,i)=>b.onclick=()=>{const v=vs[i/3|0],c=cs[i%3].toLowerCase();if(bad.delete(i))draw(`${v}’s ${c} check is cleared.`);else{bad.add(i);draw(`${v}’s ${c} check failed and goes to manual review. Its other checks keep their own trust.`)}});
+  const reset=()=>{bad=new Set([4]);draw('Vendor B’s quantity check failed, so only that check goes to manual review. Select any check to fail or clear it.')};$('#trust-reset').onclick=reset;reset();
+}
+/* ---------- demo: campaign lattice ---------- */
+{
+  const box=$('#lat>div'),say=$('#lat-say'),bs=$$('#lat-opts button'),idx=[1,2,3],size=[3,7,5];
+  box.innerHTML=[0,1,2].map(p=>`<div class="pl" style="transform:translateZ(${(p-1)*62}px)">${Array.from({length:35},(_,i)=>`<i data-c="${p},${i%7},${i/7|0}"></i>`).join('')}</div>`).join('');
+  const cells=[...box.querySelectorAll('i')],text=['One platform, all 35 country and industry pairings.','One country, compared across 3 platforms and 5 industries.','One industry, compared across 3 platforms and 7 countries.'];
+  const show=k=>{cells.forEach(c=>c.classList.toggle('on',+c.dataset.c.split(',')[k]===idx[k]));bs.forEach((b,i)=>b.setAttribute('aria-pressed',i===k));say.textContent=text[k]+' Select again for the next one.'};
+  bs.forEach((b,k)=>b.onclick=()=>{if(b.getAttribute('aria-pressed')==='true')idx[k]=(idx[k]+1)%size[k];show(k)});show(1);
+  if(fine.matches&&!calm.matches)$('#lat').onpointermove=e=>{const r=e.currentTarget.getBoundingClientRect();box.style.setProperty('--ry',((e.clientX-r.x)/r.width-.5)*24+'deg');box.style.setProperty('--rx',(.5-(e.clientY-r.y)/r.height)*14+'deg')};
+}
+/* ---------- demo: RFM ---------- */
+{
+  const seg=[['Champions','Bought recently and buy often. Worth rewarding.',(r,f)=>r>3&&f>3],['Loyal','Regular buyers who can move up with the right offer.',(r,f)=>r>2&&f>2&&!(r>3&&f>3)],['New','Bought recently, but only once or twice so far.',(r,f)=>r>2&&f<3],['At risk','Used to buy often and have gone quiet. Worth winning back.',(r,f)=>r<3&&f>2],['Lapsed','Bought rarely and a long time ago.',(r,f)=>r<3&&f<3]];
+  $('#rfm').innerHTML=Array.from({length:25},()=>'<i></i>').join('');const cs=$$('#rfm i');
+  $('#rfm-opts').innerHTML=seg.map(s=>`<button type="button">${s[0]}</button>`).join('');const bs=$$('#rfm-opts button');
+  const show=k=>{cs.forEach((c,i)=>c.classList.toggle('on',seg[k][2](i%5+1,5-(i/5|0))));bs.forEach((b,i)=>b.setAttribute('aria-pressed',i===k));$('#rfm-say').textContent=seg[k][1]};
+  bs.forEach((b,k)=>b.onclick=()=>show(k));show(0);
+}
+/* ---------- demo: call ---------- */
+{
+  $('#wave').innerHTML=Array.from({length:34},(_,i)=>`<i style="--h:${(10+46*Math.abs(Math.sin(i*.55)*Math.cos(i*.19))).toFixed(0)};--d:${(i*.37%1.1).toFixed(2)}"></i>`).join('');
+  const calls=[[[1,'Do you offer teeth cleaning?'],[0,'Yes, we do. Would you like to know more, or book a cleaning?'],[1,'Just checking, thank you.']],[[1,'I would like to book a check-up.'],[0,'Sure. Which day suits you?'],[1,'Thursday morning.'],[0,'Thursday morning it is. You are booked.']]];
+  const bs=$$('#call-opts button'),ul=$('#talk');let ts=[];
+  const show=(k,live)=>{ts.forEach(clearTimeout);ts=[];ul.textContent='';bs.forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
+    const add=([me,t])=>{const li=document.createElement('li');li.className=me?'me':'';li.textContent=t;ul.append(li)};
+    if(!live||calm.matches)return calls[k].forEach(add);
+    $('#wave').classList.add('go');calls[k].forEach((l,i)=>ts.push(setTimeout(()=>add(l),i*1000)));ts.push(setTimeout(()=>$('#wave').classList.remove('go'),calls[k].length*1000))};
+  bs.forEach((b,k)=>b.onclick=()=>show(k,true));show(1,false);
+}
+/* ---------- demo: Selective Repeat over a lossy link ---------- */
+{
+  const svg=$('#udp'),say=$('#udp-say'),go=$('#udp-go'),N=10,W=4,X=i=>9+i*43,FLY=900,OUT=2600;
+  svg.innerHTML=`<text x="9" y="14">Sender</text><text x="9" y="205">Receiver</text><rect id="win" y="21" height="48" rx="12" fill="none" stroke="var(--ice)" stroke-width="1.500"/>`+
+   Array.from({length:N},(_,i)=>`<g role="button" tabindex="0" data-i="${i}"><rect class="s" x="${X(i)}" y="27" width="36" height="36" rx="8" stroke="var(--line2)"/><text class="n" x="${X(i)+18}" y="50">${i+1}</text></g><rect class="r" x="${X(i)}" y="148" width="36" height="36" rx="8" stroke="var(--line2)"/><text class="n rt" x="${X(i)+18}" y="171">${i+1}</text>`).join('')+'<g id="fly"></g>';
+  const gs=[...svg.querySelectorAll('g[data-i]')],S=[...svg.querySelectorAll('.s')],R=[...svg.querySelectorAll('.r')],rt=[...svg.querySelectorAll('.rt')],fly=svg.querySelector('#fly'),win=svg.querySelector('#win');
+  let drop=new Set([2]),st,rc,sentAt,lostYet,fl,base,run=false,raf=0;
+  const clear=()=>{st=Array(N).fill(0);rc=Array(N).fill(0);sentAt=Array(N).fill(0);lostYet=new Set();fl=[];base=0};
+  const paint=now=>{
+    S.forEach((e,i)=>{e.style.fill=st[i]===2?'var(--ice)':'var(--cell)';e.style.stroke=drop.has(i)&&!(st[i]===2)?'var(--fire)':'var(--line2)';e.nextElementSibling.style.fill=st[i]===2?'var(--ice-ink)':'var(--ink)';gs[i].setAttribute('aria-label',`Packet ${i+1}, ${drop.has(i)?'will be lost once':'will arrive'}`);gs[i].setAttribute('aria-pressed',drop.has(i))});
+    const first=rc.indexOf(0),d=first<0?N:first;
+    R.forEach((e,i)=>{e.style.fill=!rc[i]?'transparent':i<d?'var(--ice)':'var(--cell)';e.style.stroke=rc[i]&&i>=d?'var(--ice)':'var(--line2)';rt[i].style.fill=!rc[i]?'transparent':i<d?'var(--ice-ink)':'var(--ink)'});
+    const b=Math.min(base,N-W);win.setAttribute('x',X(b)-5);win.setAttribute('width',W*43+3);
+    fly.innerHTML=fl.map(f=>{const p=Math.min(1,(now-f.t)/FLY),q=f.lost?Math.min(p,.52):p,y=f.ack?146-q*80:66+q*80,o=f.lost?Math.max(0,1-Math.max(0,p-.5)*2.4):1;return `<circle cx="${X(f.i)+(f.ack?26:12)}" cy="${y}" r="${f.ack?4:7}" opacity="${o}" fill="${f.lost&&p>.45?'var(--fire)':f.ack?'var(--soft)':'var(--ice)'}"/>`}).join('')};
+  const send=(i,now)=>{const lost=drop.has(i)&&!lostYet.has(i);if(lost)lostYet.add(i);st[i]=1;sentAt[i]=now;fl.push({i,t:now,lost})};
+  let next=0,gap=0;
+  const tick=now=>{
+    for(let i=base;i<Math.min(base+W,N);i++)if(st[i]===0&&now>=gap){send(i,now);gap=now+240;break}
+    for(let i=0;i<N;i++)if(st[i]===1&&now-sentAt[i]>OUT){send(i,now);say.textContent=`Packet ${i+1} timed out. Only packet ${i+1} is sent again.`}
+    fl=fl.filter(f=>{if(now-f.t<FLY)return true;if(f.lost){say.textContent=`Packet ${f.i+1} was lost. Later packets wait in the receiver’s buffer.`;return false}
+      if(f.ack){st[f.i]=2;while(base<N&&st[base]===2)base++}else{rc[f.i]=1;fl.push({i:f.i,t:now,ack:true,isNew:true})}return false}).concat(fl.filter(f=>f.isNew&&(f.isNew=false,true)));
+    paint(now);
+    if(base>=N){run=false;go.textContent='Send again';say.textContent='All 10 packets delivered, in order.';return}
+    raf=requestAnimationFrame(tick)};
+  go.onclick=()=>{cancelAnimationFrame(raf);clear();gap=0;run=true;go.textContent='Restart';say.textContent=`Sending. The outlined window allows ${W} packets in flight.`;raf=requestAnimationFrame(tick)};
+  const flip=i=>{drop.has(i)?drop.delete(i):drop.add(i);if(!run){say.textContent=`Packet ${i+1} will ${drop.has(i)?'be lost once':'arrive'}. Press ${go.textContent}.`;paint(performance.now())}};
+  gs.forEach((g,i)=>{g.onclick=()=>flip(i);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip(i)}}});
+  clear();st=[2,2,1,2,2,1,0,0,0,0];rc=[1,1,0,1,1,0,0,0,0,0];base=2;paint(0);
+  say.textContent='Packet 3 was lost, so 4 and 5 wait in the buffer. Select packets to lose them, then send the file.';
+}
+/* ---------- demo: A* around a hazard ---------- */
+{
+  const C=10,H=7,map=$('#map'),say=$('#map-say'),walls=new Set([12,22,32,16,26,46,56,43,44]),A=30,Z=39;let fire;
+  map.innerHTML=Array.from({length:C*H},(_,i)=>`<button type="button" tabindex="${i===24?0:-1}"></button>`).join('')+`<svg viewBox="0 0 ${C} ${H}" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="var(--ice)" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
+  const bs=[...map.querySelectorAll('button')],line=map.querySelector('polyline');
+  const near=i=>{const r=[],x=i%C,y=i/C|0;if(x)r.push(i-1);if(x<C-1)r.push(i+1);if(y)r.push(i-C);if(y<H-1)r.push(i+C);return r};
+  const star=()=>{const heat=i=>near(i).some(n=>fire.has(n)),h=i=>Math.abs(i%C-Z%C)+Math.abs((i/C|0)-(Z/C|0)),g={[A]:0},from={},open=new Set([A]),done=new Set();
+    while(open.size){let c=null;for(const o of open)if(c===null||g[o]+h(o)<g[c]+h(c))c=o;if(c===Z){const p=[c];while(p[0]!==A)p.unshift(from[p[0]]);return p}
+      open.delete(c);done.add(c);for(const n of near(c)){if(done.has(n)||walls.has(n)||fire.has(n))continue;const v=g[c]+1+(heat(n)?4:0);if(!(n in g)||v<g[n]){g[n]=v;from[n]=c;open.add(n)}}}return null};
+  const draw=()=>{const p=star();bs.forEach((b,i)=>{const f=fire.has(i),w=walls.has(i),q=!f&&!w&&near(i).some(n=>fire.has(n));b.className=w?'wall':f?'fire':q?'heat':'';
+      b.setAttribute('aria-label',`Row ${(i/C|0)+1}, column ${i%C+1}, ${i===A?'start':i===Z?'exit':w?'wall':f?'fire':q?'near fire':'clear'}${p?.includes(i)&&i!==A&&i!==Z?', on route':''}`);
+      b.innerHTML=i===A?'<svg viewBox="0 0 24 24" style="position:static;fill:var(--ink)"><circle cx="12" cy="7" r="3.400"/><path d="M6 20a6 6.500 0 0 1 12 0z"/></svg>':i===Z?'<svg viewBox="0 0 24 24" style="position:static;fill:none;stroke:var(--ink);stroke-width:2"><path d="M7 20V4h10v16M4 20h16M13.500 12v1"/></svg>':''});
+    line.setAttribute('points',p?p.slice(1,-1).map(i=>`${i%C+.5},${(i/C|0)+.5}`).join(' '):'');
+    say.textContent=p?`Safest route: ${p.length-1} steps. Select any square to start or put out a fire.`:'No safe route is left. Put out a fire to open one.'};
+  bs.forEach((b,i)=>b.onclick=()=>{if(walls.has(i)||i===A||i===Z)return;fire.has(i)?fire.delete(i):fire.add(i);draw()});
+  map.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-C,ArrowDown:C}[e.key],i=bs.indexOf(document.activeElement);if(!d||i<0)return;e.preventDefault();const n=i+d;if(n<0||n>=C*H||(Math.abs(d)===1&&(n/C|0)!==(i/C|0)))return;bs[i].tabIndex=-1;bs[n].tabIndex=0;bs[n].focus()});
+  const reset=()=>{fire=new Set([24,34,35]);draw()};$('#map-reset').onclick=reset;reset();
+}
+/* ---------- skills ---------- */
+{
+  const b=$('#board'),bs=$$('#skill-opts button'),ls=$$('.kind li');
+  bs.forEach(x=>x.onclick=()=>{const was=x.getAttribute('aria-pressed')==='true';bs.forEach(y=>y.setAttribute('aria-pressed',!was&&y===x));b.classList.toggle('lit',!was);let k=0;ls.forEach(l=>{const on=!was&&(l.dataset.u||'').includes(x.dataset.p);l.classList.toggle('on',on);if(on)l.style.setProperty('--k',k++)})});
+}
+/* ---------- hero sculpture: 48 slabs, three arrangements ---------- */
+$('#still').innerHTML=Array.from({length:24},(_,i)=>`<rect x="-15" y="-150" width="30" height="118" rx="4" transform="translate(0 60) rotate(${-115+i*10})" fill="var(--bg2)" stroke="var(--line2)"/>`).join('');
+const proofs=[['Analysed 1,800+ ad records across 3 platforms, 7 countries and 5 industries, then built the Power BI dashboard.','#p-campaign','See the campaign analysis'],['Building an evacuation planner that pairs Bayesian hazard estimation with A* route search.','#p-route','See the planner'],['Led 20+ creatives for IoT Lab, KIIT, and UX and app design for a state-level OpenAI Buildathon 2026 entry.','#experience','See experience']];
+$$('#seg button').forEach(b=>b.onclick=()=>{const k=+b.dataset.f;$$('#seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));const [t,h,l]=proofs[k];$('#proof span').textContent=t;const a=$('#proof a');a.href=h;a.textContent=l;sculpt?.form(k)});
+
+const build=()=>{
+  const T=THREE,art=$('#art'),N=48;
+  const ren=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
+  ren.setPixelRatio(Math.min(devicePixelRatio,1.75));ren.outputEncoding=T.sRGBEncoding;ren.toneMapping=T.ACESFilmicToneMapping;art.append(ren.domElement);
+  const scene=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.1,50),grp=new T.Group();scene.add(grp);
+  /* studio reflections, one set per theme */
+  const pm=new T.PMREMGenerator(ren);
+  const studio=(wall,lamps)=>{const s=new T.Scene(),room=new T.Mesh(new T.BoxGeometry(20,20,20),new T.MeshBasicMaterial({color:wall,side:T.BackSide}));s.add(room);
+    lamps.forEach(([x,y,z,w,h,c,p])=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(p),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);s.add(m)});return pm.fromScene(s,.03).texture};
+  const envs={dark:studio(0x0a0c10,[[6,7,3,5,3,0xdcecff,9],[-8,2,3,1.2,9,0xffffff,7],[2,3,9,7,1,0xbfe2f7,3],[8,-1,-3,1,10,0x9fd4f2,9],[-3,9,-4,8,2,0xffffff,5]]),light:studio(0x8d9aa6,[[5,8,4,8,6,0xffffff,3.2],[-8,3,4,3,9,0xffffff,2.4],[8,-2,2,2,9,0x34556a,1],[0,-8,0,14,14,0x8ea2b0,1]])};
+  const g=new T.Shape(),r=.07,h=.44;g.moveTo(-h+r,-h);g.lineTo(h-r,-h);g.quadraticCurveTo(h,-h,h,-h+r);g.lineTo(h,h-r);g.quadraticCurveTo(h,h,h-r,h);g.lineTo(-h+r,h);g.quadraticCurveTo(-h,h,-h,h-r);g.lineTo(-h,-h+r);g.quadraticCurveTo(-h,-h,-h+r,-h);
+  const geo=new T.ExtrudeGeometry(g,{depth:.88,bevelEnabled:true,bevelSize:.06,bevelThickness:.06,bevelSegments:3,curveSegments:4});geo.center();
+  const mat=new T.MeshPhysicalMaterial({color:0xffffff,metalness:.55,roughness:.2,clearcoat:1,clearcoatRoughness:.08}),mesh=new T.InstancedMesh(geo,mat,N);mesh.frustumCulled=false;grp.add(mesh);
+  const key=new T.DirectionalLight(0xffffff,1);key.position.set(4,6,5);scene.add(key);
+  /* arrangements */
+  const E=(x,y,z)=>new T.Quaternion().setFromEuler(new T.Euler(x,y,z)),V=(x,y,z)=>new T.Vector3(x,y,z);
+  const route=[24,25,26,18,10,11,12,13,21,29,30,31],block={2:1,17:1.3,19:1.500,27:1.9,28:1.2,20:1.700,36:.9,41:.8,45:1.1,6:1};
+  const forms=[
+    {hot:[31,32,33],cam:[0,3.9,8.5],look:0,s:Array.from({length:N},(_,i)=>{const a=i/N*Math.PI*2,H=.45+1.05*(1+Math.sin(a*2+4.2))*.6+.55*Math.abs(Math.sin(i*2.4))+(i===32?.8:0);return{p:V(Math.sin(a)*2.05,H/2-1.1,Math.cos(a)*2.05),q:E(0,a,0),s:V(.2,H,.42)}})},
+    {hot:route,cam:[0,6.2,8],look:-.1,s:Array.from({length:N},(_,i)=>{const x=i%8,z=i/8|0,H=block[i]||(route.includes(i)?.26:.14);return{p:V((x-3.5)*.62,H/2-.6,(z-2.5)*.62),q:E(0,0,0),s:V(.55,H,.55)}})},
+    {hot:[36,37,38,39],cam:[0,1.500,9.6],look:.1,s:Array.from({length:N},(_,i)=>{const a=(-128+i/(N-1)*256)*Math.PI/180,R=1.55;return{p:V(Math.sin(a)*R,Math.cos(a)*R-.32,(i-N/2)*.012),q:E(0,0,-a).multiply(E(0,.95,0)),s:V(.72,2.05,.045)}})}];
+  let k=0,t0=-1,from=null;const cur=Array.from({length:N},(_,i)=>{const a=i*2.4;return{p:V(Math.sin(a)*4,Math.cos(a*1.3)*3,Math.sin(a*.7)*2.500),q:E(a,a*.6,a*.3),s:V(.12,.3,.12)}});
+  const camP=V(...forms[0].cam),M=new T.Matrix4(),base=new T.Color(),hot=new T.Color(),col=new T.Color(),heat=new Float32Array(N);let look=0;
+  const snap=()=>{from={s:cur.map(c=>({p:c.p.clone(),q:c.q.clone(),s:c.s.clone()})),h:heat.slice(),cam:camP.clone(),look}};
+  let px=0,py=0,sx=0,sy=0,on=true,raf=0;
+  const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+  const frame=(now,done)=>{
+    if(from){if(t0<0)t0=now;const e=done?9:(now-t0)/1000,F=forms[k];let busy=false;
+      for(let i=0;i<N;i++){const u=ease(Math.min(1,Math.max(0,(e-i*.012)/1.15)));if(u<1)busy=true;const a=from.s[i],b=F.s[i],c=cur[i];c.p.lerpVectors(a.p,b.p,u);c.p.y+=Math.sin(u*Math.PI)*.35;c.q.copy(a.q).slerp(b.q,u);c.s.lerpVectors(a.s,b.s,u);heat[i]=from.h[i]+((F.hot.includes(i)?1:0)-from.h[i])*u}
+      const u=ease(Math.min(1,e/1.500));camP.lerpVectors(from.cam,V(...F.cam),u);look=from.look+(F.look-from.look)*u;
+      cur.forEach((c,i)=>{M.compose(c.p,c.q,c.s);mesh.setMatrixAt(i,M);mesh.setColorAt(i,col.copy(base).lerp(hot,heat[i]))});mesh.instanceMatrix.needsUpdate=true;mesh.instanceColor.needsUpdate=true;if(!busy)from=null}
+    sx+=(px-sx)*.05;sy+=(py-sy)*.05;const t=calm.matches?0:now/1000;
+    grp.rotation.y=-.28+Math.sin(t*.22)*.26+sx*.4;grp.rotation.x=sy*.14;
+    cam.position.copy(camP);cam.lookAt(0,look,0);ren.render(scene,cam)};
+  const loop=n=>{raf=0;frame(n);if(on&&!document.hidden&&!calm.matches)raf=requestAnimationFrame(loop)};
+  const wake=()=>{if(calm.matches)frame(0,true);else raf||=requestAnimationFrame(loop)};
+  const theme=()=>{const d=root.dataset.mode==='dark';mat.envMap=envs[d?'dark':'light'];mat.envMapIntensity=d?1.3:.95;mat.metalness=d?.6:.35;mat.roughness=d?.17:.24;ren.toneMappingExposure=d?1:.92;key.intensity=d?.5:.7;
+    base.set(d?0x59626f:0xc3ccd5).convertSRGBToLinear();hot.set(d?0x9fd8f7:0x4f8fb4).convertSRGBToLinear();if(!from){snap();t0=-1}frame(performance.now(),true);wake()};
+  const size=()=>{const w=art.clientWidth,H=art.clientHeight;ren.setSize(w,H,false);cam.aspect=w/H;cam.fov=w/H<1?30/(w/H):30;cam.updateProjectionMatrix();if(!from)frame(performance.now());wake()};
+  sculpt={theme,form(n){k=n;snap();t0=-1;wake()}};
+  snap();const first=from;theme();
+  if(!calm.matches){first.s.forEach((s,i)=>{cur[i].p.copy(s.p);cur[i].q.copy(s.q);cur[i].s.copy(s.s)});snap();t0=-1}
+  const ro=new ResizeObserver(size);ro.observe(art);
+  const vis=new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on)wake()});vis.observe(art);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});
+  if(fine.matches&&!calm.matches)addEventListener('pointermove',e=>{px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5},{passive:true});
+  ren.domElement.addEventListener('webglcontextlost',()=>art.classList.remove('on'));
+  art.classList.add('on');
+};
+const lib=document.createElement('script');lib.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+lib.onload=()=>{try{build()}catch(e){console.warn('3D view unavailable',e);sculpt=null;$('#art canvas')?.remove()}};document.head.append(lib);
+}
+</script>
+</body>
+</html>

@@ -158,7 +158,8 @@ html[data-mode=dark] h1{background:linear-gradient(105deg,#fff 5%,#b7bfca 45%,#e
 .proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);padding:clamp(18px,2.6vw,34px);gap:0 clamp(24px,4vw,56px);margin-bottom:24px;transition:border-color .3s}
 .proj:hover{border-color:var(--line2)}
 .info{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding-block:8px}
-.info{justify-content:center}.info .btn{margin-top:10px}.info .btn svg{transition:transform .35s}.btn[aria-expanded=true] svg{transform:rotate(180deg)}
+.info{justify-content:center}.info .btn{margin-top:10px}.acts{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;margin-top:10px}.info .acts .btn{margin-top:0}.acts a{display:inline-flex;align-items:center;min-height:48px}
+.info .btn svg{transition:transform .35s}.btn[aria-expanded=true] svg{transform:rotate(180deg)}
 .tools{font-size:14.5px;color:var(--ice);font-weight:500}
 .demo{background:var(--well);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px;min-height:370px}
 .demo .stage{flex:1;display:grid;place-items:center}
@@ -212,7 +213,7 @@ html[data-mode=dark] h1{background:linear-gradient(105deg,#fff 5%,#b7bfca 45%,#e
     <article class="proj glass" id="p-second">
       <div class="info"><h3>SecondLook: AI Invoice Verification</h3>
         <p class="soft">A product concept that helps small finance and operations teams catch invoice errors before they pay.</p><p class="tools">Product concept, AI trust design</p>
-        <button class="btn study-btn" type="button" aria-expanded="false" aria-controls="s0"><span>Read case study</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+        <div class="acts"><button class="btn study-btn" type="button" aria-expanded="false" aria-controls="s0"><span>Read case study</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><a class="link" href="https://github.com/Aqifa10/antbox-secondlook" target="_blank" rel="noopener">View project on GitHub</a></div></div>
       <div class="demo"><div class="stage"><div class="trust" id="trust" role="group" aria-label="Sample trust by vendor and check"></div></div><p class="say" id="trust-say" aria-live="polite"></p><div class="opts"><button type="button" id="trust-reset">Reset checks</button></div></div>
       <div class="study" id="s0"><div><div class="cols">
         <div><h4>Problem</h4><p>SMB finance and operations teams need to spot errors and discrepancies in vendor invoices before approving payment.</p></div>
@@ -223,7 +224,7 @@ html[data-mode=dark] h1{background:linear-gradient(105deg,#fff 5%,#b7bfca 45%,#e
     <article class="proj glass" id="p-campaign">
       <div class="info"><h3>Social Media Campaign Performance and ROI Analysis</h3>
         <p class="soft">Comparing 1,800+ global advertising records to show where campaigns earn back their budget.</p><p class="tools">Python, SQL, Power BI</p>
-        <button class="btn study-btn" type="button" aria-expanded="false" aria-controls="s1"><span>Read case study</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+        <div class="acts"><button class="btn study-btn" type="button" aria-expanded="false" aria-controls="s1"><span>Read case study</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><a class="link" href="https://github.com/Aqifa10/Social-media-ROI" target="_blank" rel="noopener">View code on GitHub</a></div></div>
       <div class="demo"><div class="stage"><div class="lat" id="lat"><div></div></div></div><p class="say" id="lat-say" aria-live="polite"></p><div class="opts" id="lat-opts" role="group" aria-label="Slice campaign data by"><button type="button">Platform</button><button type="button">Country</button><button type="button">Industry</button></div></div>
       <div class="study" id="s1"><div><div class="cols">
         <div><h4>Problem</h4><p>Campaign results were spread over 3 platforms, 7 countries and 5 industries, which makes it hard to say which spend performed.</p></div>
@@ -245,7 +246,7 @@ html[data-mode=dark] h1{background:linear-gradient(105deg,#fff 5%,#b7bfca 45%,#e
     <article class="proj glass" id="p-udp">
       <div class="info"><h3>Reliable File Transfer over UDP</h3>
         <p class="soft">Ordered, complete file delivery on top of a protocol that promises neither.</p><p class="tools">Python</p>
-        <button class="btn study-btn" type="button" aria-expanded="false" aria-controls="s3"><span>Read case study</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+        <div class="acts"><button class="btn study-btn" type="button" aria-expanded="false" aria-controls="s3"><span>Read case study</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><a class="link" href="https://github.com/Aqifa10/Reliable-UDP" target="_blank" rel="noopener">View team code on GitHub</a></div></div>
       <div class="demo"><div class="stage"><svg class="udp" id="udp" viewBox="0 0 440 210" role="group" aria-label="Selective Repeat simulation"></svg></div><p class="say" id="udp-say" aria-live="polite"></p><div class="opts"><button type="button" id="udp-go">Send file</button></div></div>
       <div class="study" id="s3"><div><div class="cols">
         <div><h4>Problem</h4><p>UDP can lose packets or deliver them out of order, and it does not tell the sender.</p></div>
@@ -256,7 +257,7 @@ html[data-mode=dark] h1{background:linear-gradient(105deg,#fff 5%,#b7bfca 45%,#e
     <article class="proj glass" id="p-retail">
       <div class="info"><h3>Retail Sales Data Analysis and Reporting</h3>
         <p class="soft">Finding customer groups, purchasing patterns and sales trends in retail data.</p><p class="tools">Python, SQL, Excel</p>
-        <button class="btn study-btn" type="button" aria-expanded="false" aria-controls="s4"><span>Read case study</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+        <div class="acts"><button class="btn study-btn" type="button" aria-expanded="false" aria-controls="s4"><span>Read case study</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><a class="link" href="https://github.com/Aqifa10/Sales-Data-Analysis-and-Reporting-for-a-Retail-Chain" target="_blank" rel="noopener">View code on GitHub</a></div></div>
       <div class="demo"><div class="stage"><div class="rfm"><span class="y">Buys more often</span><div class="g" id="rfm"></div><span class="x">Bought more recently</span></div></div><p class="say" id="rfm-say" aria-live="polite"></p><div class="opts" id="rfm-opts" role="group" aria-label="Customer segment"></div></div>
       <div class="study" id="s4"><div><div class="cols">
         <div><h4>Problem</h4><p>Raw sales records do not show who the customers are, how they buy or how sales move over time.</p></div>

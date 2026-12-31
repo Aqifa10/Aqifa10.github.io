@@ -184,6 +184,7 @@ html[data-mode=dark] h1{background:linear-gradient(105deg,#fff 5%,#b7bfca 45%,#e
 .trust button:hover{border-color:var(--ice)}
 .trust i{display:block;height:5px;border-radius:3px;margin:7px 6px 0;background:linear-gradient(var(--ice),var(--ice)) 0/calc(var(--t)*1%) 100% no-repeat,var(--line2);transition:background-size .5s}
 .trust button[aria-pressed=true]{border-color:var(--fire)}.trust button[aria-pressed=true] i{background-size:0 100%}
+@media(max-width:480px){.trust{gap:6px;font-size:13px}.trust .v{padding-right:0}.trust button{padding:8px 0;font-size:13px}}
 /* demo: rfm */
 .rfm{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 10px;width:min(330px,100%);font-size:13.500px;color:var(--soft)}
 .rfm .y{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center}.rfm .x{grid-column:2;text-align:center}
